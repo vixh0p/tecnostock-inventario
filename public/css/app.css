@@ -1,0 +1,87 @@
+/* ==========================================================================
+   TecnoStock - Estilos personalizados sobre Bootstrap 5.3
+   ========================================================================== */
+
+:root {
+    --ts-navy: #0f172a;
+    --ts-indigo: #1e293b;
+    --ts-accent: #0ea5e9;
+}
+
+.ts-navbar {
+    background: linear-gradient(135deg, var(--ts-navy) 0%, var(--ts-indigo) 100%);
+}
+
+.ts-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(14, 165, 233, 0.18);
+    color: #38bdf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.ts-kpi-card {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.85rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ts-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08);
+}
+
+.ts-kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.ts-row-low-stock {
+    --bs-table-bg: rgba(220, 53, 69, 0.06);
+    border-left: 4px solid #dc3545;
+}
+
+[data-bs-theme="dark"] .ts-row-low-stock {
+    --bs-table-bg: rgba(220, 53, 69, 0.14);
+}
+
+.ts-row-inactive {
+    opacity: 0.68;
+}
+
+.ts-code-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+@keyframes tsPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.ts-pulse-badge {
+    animation: tsPulse 2.2s infinite ease-in-out;
+}
+
+.ts-login-wrapper {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ts-login-card {
+    max-width: 440px;
+    width: 100%;
+    border-radius: 1rem;
+}
