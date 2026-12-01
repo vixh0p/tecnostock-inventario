@@ -1,0 +1,7 @@
+# Archivos locales y temporales
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+config/db.local.php
