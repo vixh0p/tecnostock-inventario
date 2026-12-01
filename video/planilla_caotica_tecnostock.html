@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario_TecnoStock_FINAL_v3_DEF_AHORA_SI.xlsx</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Calibri, Arial, sans-serif;
+            background: #f3f3f3;
+            color: #1f2937;
+        }
+        .excel-bar {
+            background: #107c41;
+            color: #fff;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .excel-bar .filename {
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+        .formula-bar {
+            background: #fff;
+            border-bottom: 1px solid #d1d5db;
+            padding: 6px 16px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            color: #b91c1c;
+        }
+        .sheet-wrap {
+            padding: 18px;
+            overflow-x: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            font-size: 15px;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #e5e7eb;
+            color: #374151;
+            font-weight: 700;
+            text-align: center;
+        }
+        .row-num {
+            background: #f1f5f9;
+            color: #64748b;
+            text-align: center;
+            width: 38px;
+            font-weight: 600;
+        }
+        .err-cell {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 700;
+        }
+        .warn-cell {
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #dc2626;
+            color: #fff;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .sticky {
+            max-width: 1120px;
+            margin: 16px auto 0;
+            background: #fef9c3;
+            border-left: 5px solid #eab308;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #713f12;
+        }
+    </style>
+</head>
+<body>
+    <div class="excel-bar">
+        <div class="filename">Inventario_TecnoStock_FINAL_v3_DEF_AHORA_SI.xlsx — Modo Solo Lectura (Sin Guardar)</div>
+        <div>Ultima edicion: alguien ayer a las 23:41</div>
+    </div>
+    <div class="formula-bar">
+        fx &nbsp; =SUM(E2:E9)-VENTAS_HOY &nbsp;&nbsp; &larr; #¡REF! Error de referencia circular
+    </div>
+
+    <div class="sheet-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>A · Codigo</th>
+                    <th>B · Producto</th>
+                    <th>C · Categoria</th>
+                    <th>D · Precio</th>
+                    <th>E · Stock Real (?)</th>
+                    <th>F · Notas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="row-num">1</td>
+                    <td class="err-cell">AUD-101 <span class="tag">DUPLICADO</span></td>
+                    <td>Audifonos BassPro</td>
+                    <td>Audio</td>
+                    <td>$29.990</td>
+                    <td>11</td>
+                    <td>Creo que vendimos 2 hoy</td>
+                </tr>
+                <tr>
+                    <td class="row-num">2</td>
+                    <td class="err-cell">AUD-101 <span class="tag">DUPLICADO</span></td>
+                    <td>Audifonos BassPro Negro</td>
+                    <td>audio / varios</td>
+                    <td class="err-cell">-$5.000</td>
+                    <td class="err-cell">-3 <span class="tag">STOCK NEGATIVO</span></td>
+                    <td>Quien borro la fila 4??</td>
+                </tr>
+                <tr>
+                    <td class="row-num">3</td>
+                    <td>MOU-204</td>
+                    <td>Mouse ErgoPro</td>
+                    <td>Perifericos</td>
+                    <td>18990</td>
+                    <td class="warn-cell">¿3 o 0?</td>
+                    <td>Revisar en bodega urgente</td>
+                </tr>
+                <tr>
+                    <td class="row-num">4</td>
+                    <td>CAR-410</td>
+                    <td>Cargador GaN 65W</td>
+                    <td>Cargadores</td>
+                    <td>24990</td>
+                    <td class="err-cell">#¡VALOR!</td>
+                    <td>Cliente esperando envio</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="sticky">
+            <strong>Problemas detectados en TecnoStock:</strong> Codigos repetidos, precios y existencias negativas, formulas rotas, nadie sabe quien registro cada venta y cero alertas cuando un producto se agota.
+        </div>
+    </div>
+</body>
+</html>
