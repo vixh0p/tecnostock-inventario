@@ -1,88 +1,92 @@
-# Guion de Video 100/100 · TecnoStock (Duracion exacta: 4:40 min)
+# Guion Teleprompter (Segunda Pantalla) · TecnoStock · 4:40 min
 
-> **Regla critica de la rubrica:** El docente corta la evaluacion exactamente a los **`5:00`**.
-> Este guion esta calibrado en **4:40 minutos** (~660 palabras) y demuestra **todo el flujo MVP antes del minuto 3:00**, cubriendo explicitamente todos los puntos donde suelen descontar puntaje.
-
----
-
-## Preparacion obligatoria antes de apretar REC
-1. **Abre el navegador en modo INCOGNITO (`Ctrl + Shift + N`)** -> evita que aparezca el desplegable de autocompletado con cuentas personales guardadas en el login.
-2. **Zoom al 125%–130%** en navegador y VS Code para que tablas y codigo se lean perfecto.
-3. **Deja estas 5 pestanas abiertas en orden:**
-   - **Pestana 1:** `http://localhost/tecnostock-inventario/video/planilla_caotica_tecnostock.html`
-   - **Pestana 2:** `http://localhost/phpmyadmin` en la BD `tecnostock_inventario` (Estructura / Disenador)
-   - **Pestana 3:** `http://localhost/tecnostock-inventario/login.php`
-   - **Pestana 4:** `https://github.com/vixh0p/tecnostock-inventario` (ubicado en la tabla de **Matriz de Trazabilidad** del `README.md`)
-   - **VS Code** con 4 archivos ya abiertos:
-     1. `productos.php` (HTML5 + Bootstrap + alerta stock bajo)
-     2. `public/js/validaciones.js` (validaciones inmediatas en cliente)
-     3. `config/db.php` (conexion PDO segura)
-     4. `app/inventory_service.php` (consultas preparadas, transaccion PDO `FOR UPDATE`, ajuste auditable y borrado logico)
-4. **Terminal lista** (opcional, 5 seg al final) con el resultado visible de:
-   `C:\xampp\php\php.exe tests\run_tests.php` -> `14 aprobadas, 0 fallidas`.
+> **Meta:** 100 / 100 (Nota 7,0). **Nunca pases de `4:50`** (el profe corta a los `5:00`).
+> Cada bloque separa **EN PANTALLA / QUÉ HACER** y **QUÉ DECIR EN VOZ ALTA**.
 
 ---
 
-## Bloque 1 · Gancho, Problema, Actor, Alcance y Trazabilidad (`0:00 – 0:45`)
-> *[Pantalla: 5 seg en **Pestana 1 (`planilla_caotica_tecnostock.html`)** -> 15 seg en **Pestana 4 (`README.md` mostrando la tabla de Requerimientos y Matriz de Trazabilidad)**]*
-
-"¿Que pasa cuando un negocio tecnologico lleva su inventario en una planilla? Esto: codigos duplicados, stock en negativo y cero control real.
-
-Hola, soy **[Tu Nombre]**, y esta es mi solucion web para **TecnoStock**.
-- **Problema:** centralizar el catalogo de accesorios tecnologicos eliminando errores manuales.
-- **Actor principal:** el **encargado de inventario**, un usuario no tecnico.
-- **Alcance:** administrar productos, categorias y movimientos de entradas y salidas en servidor local **XAMPP**, sin frameworks complejos, usando **HTML5, Bootstrap 5, JavaScript, PHP 8 con PDO y MySQL**.
-
-Como ven aqui en el `README` del repositorio, existe **trazabilidad explicita**: cada requerimiento funcional (`RF-01` al `RF-09`) y cada regla de negocio (`RN-01` a `RN-06`) esta conectada directamente con su archivo PHP, su restriccion en MySQL y su caso de prueba."
-
----
-
-## Bloque 2 · Base de Datos Relacional e Integridad (`0:45 – 1:15`)
-> *[Pantalla: **Pestana 2 (`phpMyAdmin`)** mostrando las 4 tablas de `tecnostock_inventario` y relaciones]*
-
-"En **MySQL** modele cuatro tablas normalizadas en InnoDB: `usuarios`, `categorias`, `productos` y `movimientos`, conectadas con claves primarias y foraneas.
-
-Desde la propia base garantizamos la integridad: `codigo` tiene restriccion `UNIQUE` contra duplicados, precio y existencias tienen restricciones `CHECK` no negativas, y las llaves foraneas usan `ON DELETE RESTRICT` para impedir borrar fisicamente productos con historial. Ademas, incluimos el script reproducible `sql/tecnostock_inventario.sql` y la guia de instalacion en el repositorio."
+## CHECKLIST ANTES DE APRETAR REC (1 minuto)
+1. **Doble clic en** `c:\Users\nueva\Desktop\sist info\ABRIR_VSCODE_PARA_VIDEO.bat` → abre VS Code con los 4 archivos en orden.
+   - Dentro de VS Code: `Ctrl + +` dos veces (letra grande), `Ctrl + B` (esconder barra lateral), abre Terminal (`Terminal → New Terminal`), pega y **deja listo sin apretar Enter todavía** (o ya copiado en el portapapeles) el **Comando Bonus**:
+     ```powershell
+     cls; Get-Content -Raw -Encoding UTF8 sql\tecnostock_inventario.sql | C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4; C:\xampp\php\php.exe tests\run_tests.php
+     ```
+   - Esconde la terminal con `Ctrl + J` (la abrirás en el minuto `4:05`).
+2. **Abre Chrome/Edge en MODO INCÓGNITO (`Ctrl + Shift + N`)** con zoom `125%` y estas **4 pestañas en orden**:
+   - **Pestaña 1:** `http://localhost/tecnostock-inventario/video/planilla_caotica_tecnostock.html`
+   - **Pestaña 2:** `https://github.com/vixh0p/tecnostock-inventario` (scrolleado en la sección **1. Análisis y Requerimientos / Matriz de Trazabilidad**)
+   - **Pestaña 3:** `http://localhost/phpmyadmin` (BD `tecnostock_inventario` → pestaña Estructura o Diseñador)
+   - **Pestaña 4:** `http://localhost/tecnostock-inventario/login.php`
+3. **Asegura que Apache y MySQL estén corriendo** (si los iniciaste en XAMPP Control Panel, ambos en verde).
 
 ---
 
-## Bloque 3 · Demo Completa E2E + Pruebas de Fuego (`1:15 – 2:55`)
-> *[Pantalla: **Pestana 3 (`login.php` en Incognito)** -> clic en boton **"Rellenar"** -> **"Ingresar al centro de control"**]*
+## BLOQUE 1 · Gancho + Problema, Actor, Alcance y Trazabilidad (`0:00 – 0:45`)
 
-"Veamos el flujo completo de extremo a extremo. Iniciamos sesion con un usuario registrado; las claves se verifican con `bcrypt` y sesiones seguras.
+**0:00 – 0:10 | EN PANTALLA:** Estás en **Pestaña 1** (`planilla_caotica_tecnostock.html`). Mueve el mouse brevemente sobre `DUPLICADO` y `-3 STOCK NEGATIVO`.
+> **DI:** *"¿Qué pasa cuando un emprendimiento tecnológico lleva su inventario en una planilla? Esto: códigos duplicados, stock negativo y cero claridad de lo que realmente hay en bodega."*
 
-> *[En **`index.php`** (Centro de Control Cyber-Neon): muestras 5 seg el Hero, la Salud del catalogo (71%), KPIs y barras por categoria -> pasas a **`productos.php`** -> pruebas buscador y boton **"Solo Stock Critico (2)"**]*
-
-Personalice la interfaz con un estilo **Cyber-Neon** sobre Bootstrap 5 para que sea clara, moderna y facil de leer: muestra salud del catalogo, alertas criticas y existencias por categoria. En **Productos** podemos buscar por nombre, codigo o categoria y filtrar de un clic los productos en **stock critico**.
-
-> *[Clic en **"Nuevo producto"** -> **PRUEBA DE FUEGO #1:** codigo `TEC-001`, nombre `Teclado Mecanico HyperClick`, categoria `Perifericos`, precio `-5000` -> salta alerta JS! Corriges a `49990`, stock `10`, minimo `5` -> Guardas -> luego abres **Editar** y cambias el precio a `45990` y guardas]*
-
-Hacemos la primera **prueba de fuego**: al crear el **Teclado Mecanico HyperClick (`TEC-001`)**, intento poner precio `-5000` y JavaScript me frena de inmediato. Corrijo a `49990`, stock `10` y minimo `5`, y lo registro. Tambien podemos **editar** precio, categoria o descripcion; y si alguien ajusta el stock desde edicion, el sistema registra automaticamente un movimiento de ajuste para no perder trazabilidad.
-
-> *[Vas a **`movimientos.php`** -> eliges `TEC-001`, tipo **Entrada**, cantidad `2` -> Confirmar (`10 -> 12`). Luego **PRUEBA DE FUEGO #2:** eliges `TEC-001`, **Salida**, cantidad `50` -> Confirmar -> **el servidor PHP bloquea la operacion**! Luego **Salida** de `9` -> Confirmar (`12 -> 3`) -> aparece Toast y alerta roja de **Stock Bajo**]*
-
-Ahora probamos **Movimientos**. Primero registramos una **entrada** de `2` unidades: el stock sube automaticamente de `10` a `12`. Segunda prueba de fuego: intento sacar `50` unidades y el servidor PHP lo bloquea porque **ninguna salida puede dejar el stock bajo cero**. Ahora registro una **salida** valida de `9`: el stock baja automaticamente a `3`, salta la notificacion y se activa la **alerta visual de stock bajo** al quedar bajo el minimo de `5`, guardando fecha, tipo, cantidad y usuario responsable.
-
-> *[Vuelves a **`productos.php`** -> clic en icono reloj (Kardex) de `TEC-001` -> cierras modal -> clic en boton rojo **Desactivar** -> cambia a inactivo]*
-
-Podemos auditar su **Kardex** en vivo. Y si deja de venderse, lo **desactivamos mediante POST protegido con token CSRF**, conservando intacto todo su historial sin eliminarlo fisicamente."
+**0:10 – 0:45 | EN PANTALLA:** Cambias a **Pestaña 2** (GitHub `README.md`, mostrando las tablas de Requerimientos Funcionales y Matriz de Trazabilidad).
+> **DI:** *"Hola, soy **[Tu Nombre]**, y para resolver esto construí **TecnoStock**. El **problema** era reemplazar las planillas propensas a errores; el **actor principal** es el **encargado de inventario**, un usuario no técnico; y el **alcance** abarca administrar productos, categorías y movimientos de entradas y salidas en servidor local **XAMPP**, sin frameworks complejos, con **HTML5, Bootstrap 5, JavaScript, PHP 8 con PDO y MySQL**. Como muestra esta **matriz de trazabilidad** en el repositorio, cada requerimiento (`RF-01` a `RF-09`) y cada regla de negocio (`RN-01` a `RN-06`) se conecta explícitamente con su módulo PHP, su restricción SQL y su caso de prueba."*
 
 ---
 
-## Bloque 4 · Recorrido por el Codigo y Reglas de Negocio (`2:55 – 4:15`)
-> *[Pantalla: **VS Code** pasando por las 4 pestanas abiertas]*
+## BLOQUE 2 · Base de Datos Relacional e Integridad (`0:45 – 1:15`)
 
-"Veamos como respaldamos cada regla en el codigo:
-1. **`productos.php` (HTML5 + Bootstrap):** Renderiza el catalogo responsivo y evalua `stock_actual < stock_minimo` para resaltar la fila y mostrar la alerta de stock bajo.
-2. **`public/js/validaciones.js` (JavaScript):** Valida formularios al instante bloqueando negativos y muestra en vivo el stock estimado en movimientos.
-3. **`config/db.php` (PDO + MySQL):** Usa PDO con `ERRMODE_EXCEPTION` y `EMULATE_PREPARES => false` para consultas preparadas nativas.
-4. **`app/inventory_service.php` (PHP 8 + PDO):** Repetimos todas las validaciones en servidor, protegemos mutaciones con **POST + token CSRF**, y en `registrar_movimiento()` ejecutamos una **transaccion PDO con bloqueo `FOR UPDATE`**: verificamos stock disponible, insertamos el movimiento con el `id_usuario` de la sesion y actualizamos `stock_actual` de forma atomica. En `actualizar_producto()` auditamos cualquier cambio de stock como movimiento, y en `cambiar_estado_producto()` hacemos borrado logico con `UPDATE`."
+**0:45 – 1:15 | EN PANTALLA:** Cambias a **Pestaña 3** (`phpMyAdmin`, mostrando las 4 tablas de `tecnostock_inventario` y su estructura/relaciones).
+> **DI:** *"En **MySQL** modelé cuatro tablas normalizadas en InnoDB: `usuarios`, `categorias`, `productos` y `movimientos`, relacionadas con claves primarias y foráneas. Desde la raíz garantizamos integridad: el `codigo` del producto tiene restricción `UNIQUE` contra duplicados, precio y existencias tienen restricciones `CHECK` no negativas, y las llaves foráneas usan `ON DELETE RESTRICT` para impedir eliminar físicamente productos con historial. Todo viene respaldado en el script reproducible `sql/tecnostock_inventario.sql`."*
 
 ---
 
-## Bloque 5 · Pruebas QA, GitHub y Cierre (`4:15 – 4:40`)
-> *[Pantalla: 8 seg en **terminal con `tests/run_tests.php` (`14 aprobadas, 0 fallidas`)** -> 10 seg en **Pestana 4 (GitHub)** mostrando commits, `sql/` y `docs/CASOS_DE_PRUEBA.md`]*
+## BLOQUE 3 · Demo Completa E2E + Pruebas de Fuego (`1:15 – 2:55`)
 
-"Para asegurar calidad implemente una suite automatizada en `tests/run_tests.php` que valida **14 casos de prueba** —flujos normales, errores y limites como stock exacto en cero y bloqueo de `DELETE` fisico—, documentada junto al script SQL, la guia de instalacion y un historial ordenado de commits en GitHub.
+**1:15 – 1:30 | EN PANTALLA:** Cambias a **Pestaña 4** (`login.php` en Incógnito). Clic en **"Rellenar"** → clic en **"Ingresar al centro de control"**.
+> **DI:** *"Ahora veamos el flujo completo de extremo a extremo. Iniciamos sesión con un usuario registrado; las contraseñas se verifican con `bcrypt` y sesiones seguras de PHP."*
 
-Con esto, **TecnoStock** paso del caos de la planilla a un sistema seguro, trazable y listo para operar. Muchas gracias."
+**1:30 – 1:50 | EN PANTALLA:** En **`index.php` (Centro de Control)** muestras 5 segundos el Hero Cyber-Neon, la Salud del catálogo (`71%`), los 4 KPIs y las barras por categoría. Luego clic en **"Productos"** → escribes `AUD` en el buscador → limpias → clic en botón rojo **"Solo Stock Crítico (2)"** → clic de nuevo para ver todos.
+> **DI:** *"Personalicé la interfaz con un estilo **Cyber-Neon** sobre Bootstrap 5 para hacerla moderna, responsiva y fácil de leer: muestra la salud del catálogo, alertas críticas y existencias por categoría. En **Productos** podemos buscar por nombre, código o categoría y filtrar en un clic los productos con **stock crítico**."*
+
+**1:50 – 2:15 | EN PANTALLA:** Clic en **"Nuevo producto"**.
+- **Prueba de Fuego #1:** Escribe Código `TEC-001`, Nombre `Teclado Mecánico HyperClick`, Categoría `Periféricos`, Precio **`-5000`** → clic en **"Registrar producto"** (¡salta error rojo de JS al instante!).
+- Corrige Precio a **`49990`**, Stock actual **`10`**, Stock mínimo **`5`** → clic en **"Registrar producto"**.
+- En la tabla, clic en el botón azul **Editar (lápiz)** de `TEC-001` → cambia Precio a **`45990`** → clic en **"Guardar cambios"**.
+> **DI:** *"Primera **prueba de fuego**: registro el **Teclado Mecánico HyperClick (`TEC-001`)** intentando poner un precio negativo `-5000`, y JavaScript me frena de inmediato. Corrijo a `49990`, stock `10` y mínimo `5`, y lo guardo. También podemos **editar** precio, categoría o descripción; y si alguien cambia el stock desde edición, el sistema registra automáticamente un movimiento de ajuste para no romper la trazabilidad."*
+
+**2:15 – 2:40 | EN PANTALLA:** Clic en **"Movimientos"** en la barra superior.
+- Selecciona `TEC-001`, Tipo **Entrada (+)**, Cantidad **`2`**, Obs `Reposicion prueba` → **"Confirmar movimiento"** (sube `10 → 12`).
+- **Prueba de Fuego #2:** Selecciona `TEC-001`, Tipo **Salida (-)**, Cantidad **`50`** → **"Confirmar movimiento"** (¡el servidor PHP rechaza la operación!).
+- Cambia Cantidad a **`9`**, Obs `Venta grande demo` → **"Confirmar movimiento"** (baja `12 → 3`, salta el **Toast rojo de Alerta de Stock Bajo**!).
+> **DI:** *"Ahora **Movimientos**. Primero registro una **entrada** de `2` unidades: el stock sube automáticamente de `10` a `12`. Segunda **prueba de fuego**: intento registrar una **salida de `50`** y el servidor PHP la rechaza porque **ninguna salida puede dejar el stock bajo cero**. Ahora hago una **salida** válida de `9`: el stock baja automáticamente a `3`, salta la notificación y se activa la **alerta visual de stock bajo** al quedar bajo el mínimo de `5`, guardando fecha, tipo, cantidad y usuario responsable."*
+
+**2:40 – 2:55 | EN PANTALLA:** Clic en **"Productos"** → en la fila roja de `TEC-001`, clic en el ícono de **reloj (Kardex)** para mostrar el historial (`0→10`, `10→12`, `12→3`) → cierra el modal → clic en botón rojo **Desactivar** → acepta confirmación.
+> **DI:** *"Podemos revisar su **Kardex** en vivo sin salir del catálogo. Y si el producto se descontinúa, lo **desactivamos mediante POST con token CSRF**: nunca se elimina físicamente porque ya tiene movimientos históricos."*
+
+---
+
+## BLOQUE 4 · Recorrido por el Código y Reglas de Negocio (`2:55 – 4:05`)
+
+**2:55 – 3:10 | EN PANTALLA:** Cambias a **VS Code** → Pestaña 1: **`productos.php` (línea 137)**.
+> **DI:** *"Veamos cómo implementamos estas reglas en el código. En `productos.php`, con HTML5 y Bootstrap evaluamos `stock_actual < stock_minimo` para resaltar la fila en rojo y mostrar la alerta de stock bajo."*
+
+**3:10 – 3:25 | EN PANTALLA:** Pestaña 2: **`public/js/validaciones.js` (línea 116 y bajas un poco a línea 195)**.
+> **DI:** *"En `validaciones.js` validamos formularios en el cliente antes del envío para bloquear valores negativos y mostrar en tiempo real el stock estimado de cada movimiento."*
+
+**3:25 – 3:40 | EN PANTALLA:** Pestaña 3: **`config/db.php` (línea 18)**.
+> **DI:** *"En `config/db.php` configuramos la conexión **PDO** a MySQL con `ERRMODE_EXCEPTION` y `EMULATE_PREPARES => false`, garantizando consultas preparadas nativas."*
+
+**3:40 – 4:05 | EN PANTALLA:** Pestaña 4: **`app/inventory_service.php` (línea 423 `registrar_movimiento`, subes 1 segundo a línea 389 `cambiar_estado_producto`)**.
+> **DI:** *"Y en `inventory_service.php` repetimos todas las validaciones en PHP con consultas preparadas y protección **CSRF**. En `registrar_movimiento()` usamos una **transacción PDO con bloqueo `FOR UPDATE`**: validamos que la salida no supere el stock real, insertamos el movimiento con el `id_usuario` de sesión y actualizamos `stock_actual` de forma atómica. Y en `cambiar_estado_producto()` aplicamos borrado lógico con `UPDATE` en vez de `DELETE`."*
+
+---
+
+## BLOQUE 5 · BONUS EN VIVO (Reconstrucción SQL + 14 Pruebas QA) + GitHub y Cierre (`4:05 – 4:40`)
+
+**4:05 – 4:25 | EN PANTALLA:** Dentro de **VS Code**, aprietas **`Ctrl + J`** para mostrar la terminal y **ejecutas el Comando Bonus** (tarda solo ~1.2 segundos!):
+```powershell
+cls; Get-Content -Raw -Encoding UTF8 sql\tecnostock_inventario.sql | C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4; C:\xampp\php\php.exe tests\run_tests.php
+```
+*(Se reconstruye la BD desde cero en vivo y aparecen las **14 pruebas `[PASS]`** al instante).*
+> **DI:** *"Y como **bonus final**, en un solo comando demostramos dos cosas en vivo: reconstruimos toda la base de datos desde cero ejecutando `tecnostock_inventario.sql` —probando que es 100% reproducible— y corremos nuestra suite automatizada `tests/run_tests.php`: **14 de 14 pruebas aprobadas**, validando login, duplicados, negativos, salidas sobre stock, stock exacto en cero y bloqueo de `DELETE` físico."*
+
+**4:25 – 4:40 | EN PANTALLA:** Cambias 10 segundos a **Pestaña 2 (GitHub)** mostrando la lista de commits, la carpeta `sql/` y `docs/CASOS_DE_PRUEBA.md`.
+> **DI:** *"Todo el código, la guía de instalación, el script SQL y los casos de prueba están respaldados en GitHub con un historial ordenado de commits. Así **TecnoStock** dejó atrás las planillas y ahora tiene un inventario seguro, trazable y moderno. Muchas gracias."*
