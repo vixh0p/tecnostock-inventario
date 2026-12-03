@@ -144,15 +144,15 @@ require __DIR__ . '/views/partials/header.php';
 
     <div class="col-sm-6 col-xl-3">
         <div class="card ts-kpi-card ts-kpi-emerald h-100">
-            <div class="card-body d-flex align-items-center justify-content-between p-4">
-                <div>
+            <div class="card-body d-flex align-items-center justify-content-between gap-2 p-4">
+                <div class="min-w-0">
                     <div class="text-body-secondary small fw-semibold text-uppercase font-mono">Valorizacion</div>
-                    <div class="fs-3 fw-bold mt-1 font-mono"><?= e(formato_clp($resumen['valor_inventario'])) ?></div>
+                    <div class="fs-4 fw-bold mt-1 font-mono text-nowrap"><?= e(formato_clp($resumen['valor_inventario'])) ?></div>
                     <div class="small text-body-secondary">
                         Inventario activo total
                     </div>
                 </div>
-                <div class="ts-kpi-icon ts-icon-emerald">
+                <div class="ts-kpi-icon ts-icon-emerald flex-shrink-0">
                     <i class="bi bi-currency-dollar"></i>
                 </div>
             </div>
