@@ -1,12 +1,14 @@
 </main>
 
-<footer class="border-top py-3 mt-auto bg-body">
+<footer class="ts-footer py-3 mt-auto">
     <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-body-secondary">
-        <div>
-            <strong class="text-body">TecnoStock</strong> · Control de Inventario y Existencias
+        <div class="d-flex align-items-center gap-2">
+            <span class="ts-live-dot"></span>
+            <strong class="ts-brand-text">TecnoStock</strong>
+            <span>· Centro de Control de Inventario</span>
         </div>
-        <div>
-            PHP 8 + PDO · MySQL · HTML5 &amp; Bootstrap 5
+        <div class="font-mono" style="font-size:0.78rem;">
+            PHP 8 + PDO · MySQL · Bootstrap 5 · Neon UI
         </div>
     </div>
 </footer>

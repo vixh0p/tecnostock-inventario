@@ -219,7 +219,7 @@ require __DIR__ . '/views/partials/header.php';
                                     <tr>
                                         <td class="small text-nowrap"><?= e(date('d/m/Y H:i', strtotime($m['fecha_hora']))) ?></td>
                                         <td>
-                                            <span class="badge text-bg-dark ts-code-pill"><?= e($m['producto_codigo']) ?></span>
+                                            <span class="badge ts-code-pill"><?= e($m['producto_codigo']) ?></span>
                                             <div class="small fw-semibold"><?= e($m['producto_nombre']) ?></div>
                                         </td>
                                         <td class="text-nowrap">

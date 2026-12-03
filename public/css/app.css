@@ -1,87 +1,471 @@
 /* ==========================================================================
-   TecnoStock - Estilos personalizados sobre Bootstrap 5.3
+   TecnoStock · Cyber-Neon UI Theme (sobre Bootstrap 5.3)
+   Diseno moderno glassmorfico con acentos neon y alta legibilidad en video.
    ========================================================================== */
 
 :root {
-    --ts-navy: #0f172a;
-    --ts-indigo: #1e293b;
-    --ts-accent: #0ea5e9;
+    --ts-bg-deep: #060913;
+    --ts-bg-surface: rgba(15, 23, 42, 0.76);
+    --ts-bg-surface-strong: rgba(15, 23, 42, 0.92);
+    --ts-border: rgba(56, 189, 248, 0.18);
+    --ts-border-hover: rgba(0, 240, 255, 0.55);
+    --ts-cyan: #00f0ff;
+    --ts-cyan-soft: #38bdf8;
+    --ts-purple: #a855f7;
+    --ts-pink: #ff2e63;
+    --ts-emerald: #10b981;
+    --ts-amber: #f59e0b;
+    --ts-glow-cyan: 0 0 24px rgba(0, 240, 255, 0.22);
+    --ts-glow-purple: 0 0 24px rgba(168, 85, 247, 0.22);
+    --ts-glow-danger: 0 0 24px rgba(255, 46, 99, 0.28);
+    --ts-text-main: #f8fafc;
+    --ts-text-muted: #94a3b8;
+    --ts-grid-line: rgba(56, 189, 248, 0.045);
 }
 
+[data-bs-theme="light"] {
+    --ts-bg-deep: #eef4ff;
+    --ts-bg-surface: rgba(255, 255, 255, 0.86);
+    --ts-bg-surface-strong: rgba(255, 255, 255, 0.96);
+    --ts-border: rgba(14, 165, 233, 0.22);
+    --ts-border-hover: rgba(14, 165, 233, 0.65);
+    --ts-glow-cyan: 0 8px 28px rgba(14, 165, 233, 0.16);
+    --ts-glow-purple: 0 8px 28px rgba(139, 92, 246, 0.14);
+    --ts-glow-danger: 0 8px 26px rgba(225, 29, 72, 0.18);
+    --ts-text-main: #0f172a;
+    --ts-text-muted: #475569;
+    --ts-grid-line: rgba(14, 165, 233, 0.06);
+}
+
+body.ts-body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--ts-bg-deep);
+    color: var(--ts-text-main);
+    position: relative;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.09) 0%, transparent 35%),
+        linear-gradient(var(--ts-grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ts-grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    background-attachment: fixed;
+}
+
+.font-mono,
+.ts-code-pill {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Navbar Cyber-Glass
+ * -------------------------------------------------------------------------- */
 .ts-navbar {
-    background: linear-gradient(135deg, var(--ts-navy) 0%, var(--ts-indigo) 100%);
+    background: rgba(7, 11, 22, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--ts-border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+[data-bs-theme="light"] .ts-navbar {
+    background: rgba(15, 23, 42, 0.94);
 }
 
 .ts-brand-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: rgba(14, 165, 233, 0.18);
-    color: #38bdf8;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(168, 85, 247, 0.26));
+    border: 1px solid rgba(0, 240, 255, 0.5);
+    color: var(--ts-cyan);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
 }
 
+.ts-brand-text {
+    background: linear-gradient(90deg, #ffffff 0%, #38bdf8 55%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+}
+
+.ts-navbar .nav-link {
+    border-radius: 0.65rem;
+    padding: 0.45rem 0.9rem !important;
+    color: #cbd5e1;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.ts-navbar .nav-link:hover {
+    color: #fff;
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+.ts-navbar .nav-link.active {
+    color: #fff !important;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(168, 85, 247, 0.2));
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+ * Cards Glassmorficas y Hero Banner
+ * -------------------------------------------------------------------------- */
+.card {
+    background: var(--ts-bg-surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--ts-border) !important;
+    border-radius: 1.1rem;
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.28);
+}
+
+[data-bs-theme="light"] .card {
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.card-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--ts-border);
+}
+
+.ts-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.35rem;
+    padding: 1.75rem 2rem;
+    background:
+        linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(15, 23, 42, 0.88) 45%, rgba(168, 85, 247, 0.18) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    box-shadow: var(--ts-glow-cyan);
+}
+
+[data-bs-theme="light"] .ts-hero {
+    background:
+        linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+    color: #f8fafc;
+}
+
+.ts-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.2), transparent 45%);
+    pointer-events: none;
+}
+
+.ts-live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+    display: inline-block;
+    animation: tsPing 1.8s infinite;
+}
+
+@keyframes tsPing {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.ts-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+}
+
+/* --------------------------------------------------------------------------
+ * KPI Cards Neon
+ * -------------------------------------------------------------------------- */
 .ts-kpi-card {
-    border: 1px solid var(--bs-border-color);
-    border-radius: 0.85rem;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ts-kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ts-cyan), var(--ts-purple));
+    opacity: 0.85;
+}
+
+.ts-kpi-card.ts-kpi-danger::before {
+    background: linear-gradient(90deg, #ff2e63, #f97316);
+}
+
+.ts-kpi-card.ts-kpi-emerald::before {
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+}
+
+.ts-kpi-card.ts-kpi-purple::before {
+    background: linear-gradient(90deg, #a855f7, #ec4899);
 }
 
 .ts-kpi-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08);
+    transform: translateY(-4px);
+    border-color: var(--ts-border-hover) !important;
+    box-shadow: var(--ts-glow-cyan);
+}
+
+.ts-kpi-card.ts-kpi-danger:hover {
+    border-color: rgba(255, 46, 99, 0.7) !important;
+    box-shadow: var(--ts-glow-danger);
 }
 
 .ts-kpi-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
+    font-size: 1.35rem;
+}
+
+.ts-icon-cyan {
+    background: rgba(0, 240, 255, 0.12);
+    color: #22d3ee;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+}
+
+.ts-icon-danger {
+    background: rgba(255, 46, 99, 0.14);
+    color: #fb7185;
+    border: 1px solid rgba(255, 46, 99, 0.45);
+    box-shadow: 0 0 18px rgba(255, 46, 99, 0.25);
+}
+
+.ts-icon-emerald {
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+}
+
+.ts-icon-purple {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+ * Botones Neon
+ * -------------------------------------------------------------------------- */
+.btn-neon,
+.btn-primary {
+    background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 18px rgba(6, 182, 212, 0.3);
+    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-neon:hover,
+.btn-primary:hover {
+    background: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%);
+    border-color: #67e8f9;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(0, 240, 255, 0.42);
+}
+
+.btn-neon-outline {
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.48);
+    color: #67e8f9;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-neon-outline:hover {
+    background: rgba(0, 240, 255, 0.2);
+    border-color: var(--ts-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+ * Tablas, Filas Criticas y Badges
+ * -------------------------------------------------------------------------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(56, 189, 248, 0.07);
+}
+
+.table > thead.table-light,
+.table > thead.table-light > tr > th {
+    background: rgba(15, 23, 42, 0.55) !important;
+    color: #94a3b8 !important;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--ts-border);
+}
+
+[data-bs-theme="light"] .table > thead.table-light,
+[data-bs-theme="light"] .table > thead.table-light > tr > th {
+    background: rgba(241, 245, 249, 0.92) !important;
+    color: #475569 !important;
 }
 
 .ts-row-low-stock {
-    --bs-table-bg: rgba(220, 53, 69, 0.06);
-    border-left: 4px solid #dc3545;
-}
-
-[data-bs-theme="dark"] .ts-row-low-stock {
-    --bs-table-bg: rgba(220, 53, 69, 0.14);
+    --bs-table-bg: rgba(255, 46, 99, 0.11);
+    border-left: 4px solid #ff2e63;
 }
 
 .ts-row-inactive {
-    opacity: 0.68;
+    opacity: 0.58;
 }
 
 .ts-code-pill {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.03em;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    background: rgba(0, 240, 255, 0.12) !important;
+    color: #67e8f9 !important;
+    border: 1px solid rgba(0, 240, 255, 0.38);
+}
+
+[data-bs-theme="light"] .ts-code-pill {
+    background: #0f172a !important;
+    color: #38bdf8 !important;
+}
+
+.ts-cat-badge {
+    background: rgba(168, 85, 247, 0.14);
+    color: #d8b4fe;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+[data-bs-theme="light"] .ts-cat-badge {
+    background: rgba(139, 92, 246, 0.1);
+    color: #6d28d9;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+/* Barras de progreso neon */
+.ts-progress {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+}
+
+.ts-progress-bar-cyan {
+    background: linear-gradient(90deg, #06b6d4, #38bdf8, #a855f7);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+}
+
+.ts-progress-bar-health {
+    background: linear-gradient(90deg, #10b981, #22d3ee);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+}
+
+.ts-progress-bar-danger {
+    background: linear-gradient(90deg, #ff2e63, #f97316);
+    box-shadow: 0 0 12px rgba(255, 46, 99, 0.5);
 }
 
 @keyframes tsPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 46, 99, 0.7); }
+    50% { transform: scale(1.1); box-shadow: 0 0 12px 2px rgba(255, 46, 99, 0.55); }
 }
 
 .ts-pulse-badge {
-    animation: tsPulse 2.2s infinite ease-in-out;
+    animation: tsPulse 2s infinite ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+ * Formularios y Login Cyber-Glass
+ * -------------------------------------------------------------------------- */
+.form-control,
+.form-select {
+    background-color: rgba(15, 23, 42, 0.55);
+    border-color: rgba(148, 163, 184, 0.25);
+    border-radius: 0.65rem;
+}
+
+[data-bs-theme="light"] .form-control,
+[data-bs-theme="light"] .form-select {
+    background-color: #ffffff;
+    border-color: rgba(100, 116, 139, 0.3);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ts-cyan-soft);
+    box-shadow: 0 0 0 0.22rem rgba(0, 240, 255, 0.18);
+}
+
+.list-group-item {
+    background: transparent;
+    border-color: var(--ts-border);
+}
+
+.ts-footer {
+    background: rgba(7, 11, 22, 0.75);
+    border-top: 1px solid var(--ts-border) !important;
+    backdrop-filter: blur(12px);
+}
+
+[data-bs-theme="light"] .ts-footer {
+    background: rgba(255, 255, 255, 0.8);
 }
 
 .ts-login-wrapper {
-    min-height: calc(100vh - 110px);
+    min-height: calc(100vh - 105px);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .ts-login-card {
-    max-width: 440px;
+    max-width: 920px;
     width: 100%;
-    border-radius: 1rem;
+    border-radius: 1.4rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 240, 255, 0.32) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 36px rgba(0, 240, 255, 0.12);
+}
+
+.ts-login-visual {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.28), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.32), transparent 52%),
+        linear-gradient(155deg, #070b17 0%, #131b35 55%, #0c223a 100%);
+    color: #f8fafc;
+}
+
+.ts-feature-chip {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
 }

@@ -72,6 +72,18 @@ function inicializarFormularioLogin() {
     const form = document.getElementById('formLogin');
     if (!form) return;
 
+    const btnAuto = document.getElementById('btnAutoFillDemo');
+    if (btnAuto) {
+        btnAuto.addEventListener('click', () => {
+            const correo = form.querySelector('#correo');
+            const clave = form.querySelector('#clave');
+            if (correo) correo.value = 'encargado@tecnostock.cl';
+            if (clave) clave.value = 'Tecno2026*';
+            if (correo) marcarCampo(correo, true);
+            if (clave) marcarCampo(clave, true);
+        });
+    }
+
     form.addEventListener('submit', (e) => {
         const correo = form.querySelector('#correo');
         const clave = form.querySelector('#clave');

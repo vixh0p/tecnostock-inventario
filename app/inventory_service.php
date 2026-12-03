@@ -69,6 +69,18 @@ function obtener_resumen_dashboard(PDO $pdo): array
          LIMIT 6'
     )->fetchAll();
 
+    $porCategoria = $pdo->query(
+        "SELECT c.nombre,
+                COUNT(p.id_producto) AS productos,
+                COALESCE(SUM(p.stock_actual), 0) AS unidades,
+                SUM(CASE WHEN p.stock_actual < p.stock_minimo THEN 1 ELSE 0 END) AS criticos
+         FROM categorias c
+         LEFT JOIN productos p ON p.id_categoria = c.id_categoria AND p.estado = 'activo'
+         WHERE c.estado = 'activo'
+         GROUP BY c.id_categoria
+         ORDER BY unidades DESC, c.nombre ASC"
+    )->fetchAll();
+
     return [
         'productos_activos'   => (int) ($totales['productos_activos'] ?? 0),
         'productos_inactivos' => (int) ($totales['productos_inactivos'] ?? 0),
@@ -78,6 +90,7 @@ function obtener_resumen_dashboard(PDO $pdo): array
         'movimientos_hoy'     => $movHoy,
         'productos_criticos'  => $criticos,
         'ultimos_movimientos' => $ultimosMovs,
+        'por_categoria'       => $porCategoria,
     ];
 }
 

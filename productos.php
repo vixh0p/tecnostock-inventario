@@ -91,7 +91,7 @@ require __DIR__ . '/views/partials/header.php';
             </div>
 
             <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-dark flex-grow-1">Filtrar</button>
+                <button type="submit" class="btn btn-neon flex-grow-1">Filtrar</button>
                 <a href="productos.php" class="btn btn-outline-secondary" title="Limpiar filtros">
                     <i class="bi bi-arrow-counterclockwise"></i>
                 </a>
@@ -142,7 +142,7 @@ require __DIR__ . '/views/partials/header.php';
                             ?>
                             <tr class="<?= $rowClass ?>">
                                 <td>
-                                    <span class="badge text-bg-dark ts-code-pill"><?= e($p['codigo']) ?></span>
+                                    <span class="badge ts-code-pill"><?= e($p['codigo']) ?></span>
                                 </td>
                                 <td>
                                     <div class="fw-semibold"><?= e($p['nombre']) ?></div>
@@ -152,8 +152,8 @@ require __DIR__ . '/views/partials/header.php';
                                         </div>
                                     <?php endif; ?>
                                 </td>
-                                <td><span class="badge text-bg-light border text-dark"><?= e($p['categoria_nombre']) ?></span></td>
-                                <td class="text-end fw-semibold text-nowrap"><?= e(formato_clp($p['precio'])) ?></td>
+                                <td><span class="badge rounded-pill ts-cat-badge"><?= e($p['categoria_nombre']) ?></span></td>
+                                <td class="text-end fw-semibold font-mono text-nowrap"><?= e(formato_clp($p['precio'])) ?></td>
                                 <td class="text-center text-nowrap">
                                     <span class="fw-bold <?= $esBajo ? 'text-danger fs-5' : '' ?>">
                                         <?= (int) $p['stock_actual'] ?>

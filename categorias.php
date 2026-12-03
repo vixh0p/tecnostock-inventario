@@ -171,7 +171,7 @@ require __DIR__ . '/views/partials/header.php';
                                         <div class="small text-body-secondary"><?= e($c['descripcion']) ?></div>
                                     </td>
                                     <td class="text-center">
-                                        <span class="badge text-bg-light border text-dark"><?= (int) $c['total_productos'] ?></span>
+                                        <span class="badge rounded-pill ts-cat-badge font-mono"><?= (int) $c['total_productos'] ?></span>
                                     </td>
                                     <td>
                                         <span class="badge <?= $c['estado'] === 'activo' ? 'text-bg-success' : 'text-bg-secondary' ?>">
