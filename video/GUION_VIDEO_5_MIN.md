@@ -1,4 +1,4 @@
-# Guion Teleprompter (Segunda Pantalla) · TecnoStock · 4:40 min
+# Guion Teleprompter (Segunda Pantalla) · TecnoStock · 4:45 min
 
 > **Meta:** 100 / 100 (Nota 7,0). **Nunca pases de `4:50`** (el profe corta a los `5:00`).
 > Cada bloque separa **EN PANTALLA / QUÉ HACER** y **QUÉ DECIR EN VOZ ALTA**.
@@ -11,7 +11,7 @@
      ```powershell
      cls; Get-Content -Raw -Encoding UTF8 sql\tecnostock_inventario.sql | C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4; C:\xampp\php\php.exe tests\run_tests.php
      ```
-   - Esconde la terminal con `Ctrl + J` (la abrirás en el minuto `4:05`).
+   - Esconde la terminal con `Ctrl + J` (la abrirás en el minuto `4:10`).
 2. **Abre Chrome/Edge en MODO INCÓGNITO (`Ctrl + Shift + N`)** con zoom `125%` y estas **4 pestañas en orden**:
    - **Pestaña 1:** `http://localhost/tecnostock-inventario/video/planilla_caotica_tecnostock.html`
    - **Pestaña 2:** `https://github.com/vixh0p/tecnostock-inventario` (scrolleado en la sección **1. Análisis y Requerimientos / Matriz de Trazabilidad**)
@@ -63,30 +63,30 @@
 
 ---
 
-## BLOQUE 4 · Recorrido por el Código y Reglas de Negocio (`2:55 – 4:05`)
+## BLOQUE 4 · Recorrido por el Código y Reglas de Negocio (`2:55 – 4:10`)
 
-**2:55 – 3:10 | EN PANTALLA:** Cambias a **VS Code** → Pestaña 1: **`productos.php` (línea 137)**.
-> **DI:** *"Veamos cómo implementamos estas reglas en el código. En `productos.php`, con HTML5 y Bootstrap evaluamos `stock_actual < stock_minimo` para resaltar la fila en rojo y mostrar la alerta de stock bajo."*
+**2:55 – 3:12 | EN PANTALLA:** Cambias a **VS Code** → Pestaña 1: **`productos.php`**. Señala líneas **`137–143`** (`estado_stock_info()`, `$esBajo = ... stock_actual < stock_minimo` y `<tr class="<?= $rowClass ?>">`) y luego baja un segundo a líneas **`197–201`** (`<form method="post" action="producto_estado.php">` + `<?= csrf_field() ?>`).
+> **DI:** *"Veamos cómo respaldamos estas reglas en el código. En `productos.php`, dentro del `foreach` de la tabla Bootstrap (líneas 137 a 143), evaluamos `stock_actual < stock_minimo` con `estado_stock_info()` para aplicar `ts-row-low-stock` y mostrar el badge de stock bajo, escapando todo con `e()` contra XSS. Y abajo, en las líneas 197 a 201, la desactivación se envía por `POST` con `csrf_field()`, nunca por `GET`."*
 
-**3:10 – 3:25 | EN PANTALLA:** Pestaña 2: **`public/js/validaciones.js` (línea 116 y bajas un poco a línea 195)**.
-> **DI:** *"En `validaciones.js` validamos formularios en el cliente antes del envío para bloquear valores negativos y mostrar en tiempo real el stock estimado de cada movimiento."*
+**3:12 – 3:30 | EN PANTALLA:** Pestaña 2: **`public/js/validaciones.js`**. Dentro de `inicializarFormularioProducto()`, señala líneas **`154–173`** (`valPrecio < 0`, `valStock < 0`, `valMin < 0`) y **`182–188`** (`e.preventDefault()`). Luego baja a `inicializarFormularioMovimiento()`, líneas **`226–237`** (`actualizarPreview()`).
+> **DI:** *"En `validaciones.js`, la función `inicializarFormularioProducto()` valida precio y stocks en las líneas 154 a 173: si algún valor es negativo, `e.preventDefault()` frena el envío al instante y marca el error en Bootstrap. Más abajo, `actualizarPreview()` (líneas 226 a 237) calcula en vivo `stockActual - cant` para avisar antes de enviar si el stock quedará negativo o bajo el mínimo."*
 
-**3:25 – 3:40 | EN PANTALLA:** Pestaña 3: **`config/db.php` (línea 18)**.
-> **DI:** *"En `config/db.php` configuramos la conexión **PDO** a MySQL con `ERRMODE_EXCEPTION` y `EMULATE_PREPARES => false`, garantizando consultas preparadas nativas."*
+**3:30 – 3:44 | EN PANTALLA:** Pestaña 3: **`config/db.php`**. Señala la función `get_pdo()` (líneas **`18–45`**): `static $pdo`, `$options` (`ERRMODE_EXCEPTION` y `EMULATE_PREPARES => false`) y el bloque `try/catch (PDOException $e)`.
+> **DI:** *"En `config/db.php`, la función `get_pdo()` centraliza la conexión a MySQL reutilizando una sola instancia `PDO`. Configuramos `ERRMODE_EXCEPTION` y `EMULATE_PREPARES => false` para forzar consultas preparadas nativas contra inyección SQL, y el `try/catch` captura fallos sin exponer credenciales."*
 
-**3:40 – 4:05 | EN PANTALLA:** Pestaña 4: **`app/inventory_service.php` (línea 423 `registrar_movimiento`, subes 1 segundo a línea 389 `cambiar_estado_producto`)**.
-> **DI:** *"Y en `inventory_service.php` repetimos todas las validaciones en PHP con consultas preparadas y protección **CSRF**. En `registrar_movimiento()` usamos una **transacción PDO con bloqueo `FOR UPDATE`**: validamos que la salida no supere el stock real, insertamos el movimiento con el `id_usuario` de sesión y actualizamos `stock_actual` de forma atómica. Y en `cambiar_estado_producto()` aplicamos borrado lógico con `UPDATE` en vez de `DELETE`."*
+**3:44 – 4:10 | EN PANTALLA:** Pestaña 4: **`app/inventory_service.php`**. Señala primero `cambiar_estado_producto()` en líneas **`389–404`** (`UPDATE productos SET estado = :estado`). Luego baja a `registrar_movimiento()`: señala `filter_var` (**línea `440`**), `$pdo->beginTransaction()` + `SELECT ... FOR UPDATE` (**líneas `455–462`**), bloqueo de salida bajo cero con `rollBack()` (**líneas `482–490`**), e `INSERT INTO movimientos` + `UPDATE productos` (**líneas `496–515`**).
+> **DI:** *"Finalmente, en `inventory_service.php` viven las reglas críticas en servidor. Primero, `cambiar_estado_producto()` (líneas 389 a 404) hace un `UPDATE` de borrado lógico en vez de `DELETE`. Luego, la función clave `registrar_movimiento()`: revalida la cantidad con `filter_var` (línea 440), inicia una **transacción PDO** con `beginTransaction()` y bloquea la fila con `SELECT ... FOR UPDATE` (líneas 455 a 462). Si la salida supera el stock real (línea 482), ejecuta `rollBack()` y la rechaza. Si es válida (líneas 496 a 515), inserta el movimiento con `NOW()` y el `id_usuario` de sesión y actualiza `stock_actual` de forma atómica con `commit()`."*
 
 ---
 
-## BLOQUE 5 · BONUS EN VIVO (Reconstrucción SQL + 14 Pruebas QA) + GitHub y Cierre (`4:05 – 4:40`)
+## BLOQUE 5 · BONUS EN VIVO (Reconstrucción SQL + 14 Pruebas QA) + GitHub y Cierre (`4:10 – 4:45`)
 
-**4:05 – 4:25 | EN PANTALLA:** Dentro de **VS Code**, aprietas **`Ctrl + J`** para mostrar la terminal y **ejecutas el Comando Bonus** (tarda solo ~1.2 segundos!):
+**4:10 – 4:30 | EN PANTALLA:** Dentro de **VS Code**, aprietas **`Ctrl + J`** para mostrar la terminal y **ejecutas el Comando Bonus** (tarda solo ~1.2 segundos!):
 ```powershell
 cls; Get-Content -Raw -Encoding UTF8 sql\tecnostock_inventario.sql | C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4; C:\xampp\php\php.exe tests\run_tests.php
 ```
 *(Se reconstruye la BD desde cero en vivo y aparecen las **14 pruebas `[PASS]`** al instante).*
 > **DI:** *"Y como **bonus final**, en un solo comando demostramos dos cosas en vivo: reconstruimos toda la base de datos desde cero ejecutando `tecnostock_inventario.sql` —probando que es 100% reproducible— y corremos nuestra suite automatizada `tests/run_tests.php`: **14 de 14 pruebas aprobadas**, validando login, duplicados, negativos, salidas sobre stock, stock exacto en cero y bloqueo de `DELETE` físico."*
 
-**4:25 – 4:40 | EN PANTALLA:** Cambias 10 segundos a **Pestaña 2 (GitHub)** mostrando la lista de commits, la carpeta `sql/` y `docs/CASOS_DE_PRUEBA.md`.
+**4:30 – 4:45 | EN PANTALLA:** Cambias 10 segundos a **Pestaña 2 (GitHub)** mostrando la lista de commits, la carpeta `sql/` y `docs/CASOS_DE_PRUEBA.md`.
 > **DI:** *"Todo el código, la guía de instalación, el script SQL y los casos de prueba están respaldados en GitHub con un historial ordenado de commits. Así **TecnoStock** dejó atrás las planillas y ahora tiene un inventario seguro, trazable y moderno. Muchas gracias."*
