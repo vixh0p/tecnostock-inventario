@@ -1,5 +1,7 @@
 # TecnoStock · Sistema Web de Inventario
 
+> **Video explicativo (04:58):** [Ver / descargar `Video_TecnoStock_Final.mp4` (Release v1.0)](https://github.com/vixh0p/tecnostock-inventario/releases/tag/v1.0)
+
 Aplicación web conectada a base de datos relacional (**PHP 8 + PDO + MySQL + HTML5/Bootstrap 5 + JavaScript**) desarrollada para resolver el control de catálogo y existencias del emprendimiento **TecnoStock**, sin dependencias de frameworks complejos.
 
 ---
